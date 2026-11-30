@@ -1,7 +1,8 @@
 import LegalPage from "@/components/site/LegalPage";
-import { org } from "@/lib/content";
+import { getSettings, lines } from "@/lib/site-data";
 export const metadata = { title: "Privacy policy" };
-export default function Page() {
+export default async function Page() {
+  const email = lines((await getSettings()).emails)[0] ?? "arcod1988@gmail.com";
   return (
     <LegalPage title="Privacy policy">
       <p>ARCOD respects your privacy. This policy explains what information we collect through arcod.in and how we use it.</p>
@@ -10,7 +11,7 @@ export default function Page() {
       <h2>How we use it</h2>
       <p>Only to reply to you, issue donation receipts, meet legal and FCRA reporting requirements, and share updates if you ask for them. We never sell or rent your information.</p>
       <h2>Your choices</h2>
-      <p>To see, correct or delete your information, email {org.emails[0]}.</p>
+      <p>To see, correct or delete your information, email {email}.</p>
     </LegalPage>
   );
 }

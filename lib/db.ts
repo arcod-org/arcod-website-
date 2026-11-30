@@ -13,7 +13,9 @@ function createClient() {
   const url = new URL(raw);
   url.searchParams.delete("sslmode");
   url.searchParams.delete("channel_binding");
-  const adapter = new PrismaPg({ connectionString: url.toString(), ssl: { rejectUnauthorized: true }, max: 5 });
+  // A database on this computer (local testing) has no TLS; Neon always does.
+  const local = ["localhost", "127.0.0.1"].includes(url.hostname);
+  const adapter = new PrismaPg({ connectionString: url.toString(), ssl: local ? false : { rejectUnauthorized: true }, max: 5 });
   return new PrismaClient({ adapter });
 }
 

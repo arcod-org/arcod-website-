@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/site/ContactForm";
 import DonateBox from "@/components/site/DonateBox";
 import Reveal from "@/components/site/Reveal";
-import { org } from "@/lib/content";
+import { PinIcon } from "@/components/site/icons";
+import { getSettings, lines, pairs } from "@/lib/site-data";
 
+export const revalidate = 300;
 export const metadata: Metadata = { title: "Donate, volunteer & contact", description: "Support ARCOD with a tax-deductible donation (80G), volunteer, partner through CSR, or get in touch." };
 
 const ways = [
@@ -14,12 +16,15 @@ const ways = [
   ["Internships", "Field placements for students of social work and development studies."],
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const s = await getSettings();
+  const phones = pairs(s.phones);
+  const emails = lines(s.emails);
   return (
     <>
       <section id="donate" className="relative scroll-mt-20 overflow-hidden bg-forest text-white">
         <Image src="/images/lamp-trip.jpg" alt="" fill sizes="100vw" className="object-cover opacity-[.18]" aria-hidden />
-        <div className="wrap relative py-24"><DonateBox /></div>
+        <div className="wrap relative py-24"><DonateBox razorpayUrl={s.razorpayUrl} /></div>
       </section>
 
       <section className="wrap py-24">
@@ -43,15 +48,26 @@ export default function ContactPage() {
               <h2 className="h-section mt-4 text-forest">Come and see our work.</h2>
             </div>
             <div className="flex flex-col gap-5 text-base leading-relaxed">
-              <div><div className="font-semibold text-forest">Office</div><div className="text-body">{org.address}</div></div>
-              <div><div className="font-semibold text-forest">Phone</div>
-                {org.phones.map((p) => <div key={p.value} className="text-body"><a href={`tel:${p.value.replace(/\s/g, "")}`} className="text-forest underline-offset-2 hover:underline">{p.value}</a> · {p.label}</div>)}
-              </div>
-              <div><div className="font-semibold text-forest">Email</div>
-                <div className="text-body">{org.emails.map((e, i) => <span key={e}>{i > 0 && " · "}<a href={`mailto:${e}`} className="text-forest underline-offset-2 hover:underline">{e}</a></span>)}</div>
-              </div>
+              <div><div className="font-semibold text-forest">Office</div><div className="whitespace-pre-line text-body">{s.address}</div></div>
+              {phones.length > 0 && (
+                <div><div className="font-semibold text-forest">Phone</div>
+                  {phones.map(([num, label]) => <div key={num} className="text-body"><a href={`tel:${num.replace(/\s/g, "")}`} className="text-forest underline-offset-2 hover:underline">{num}</a>{label && ` · ${label}`}</div>)}
+                </div>
+              )}
+              {emails.length > 0 && (
+                <div><div className="font-semibold text-forest">Email</div>
+                  <div className="text-body">{emails.map((e, i) => <span key={e}>{i > 0 && " · "}<a href={`mailto:${e}`} className="text-forest underline-offset-2 hover:underline">{e}</a></span>)}</div>
+                </div>
+              )}
             </div>
-            <iframe title="Map — ARCOD, Rayakottai" src={org.mapEmbed} loading="lazy" className="h-60 w-full rounded-[20px] border-0" referrerPolicy="no-referrer-when-downgrade" />
+            <div className="overflow-hidden rounded-[20px] border border-line bg-white">
+              {s.mapEmbed && <iframe title="Map — ARCOD, Rayakottai" src={s.mapEmbed} loading="lazy" className="h-60 w-full border-0" referrerPolicy="no-referrer-when-downgrade" />}
+              {s.mapLink && (
+                <a href={s.mapLink} target="_blank" rel="noopener" className="flex min-h-12 items-center justify-center gap-2 bg-forest px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-night">
+                  <PinIcon size={16} /> Open in Google Maps · Get directions
+                </a>
+              )}
+            </div>
           </div>
           <div className="flex-[1_1_440px] rounded-[28px] bg-white p-[clamp(24px,4vw,40px)]"><ContactForm /></div>
         </div>

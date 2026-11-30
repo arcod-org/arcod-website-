@@ -66,3 +66,146 @@ model ContactMessage {
   handled   Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+// ───────────── Content managed from /admin/content ─────────────
+// Every table has `sort` (display order) and `published` (show/hide on the website).
+
+model Document {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("ANNUAL_REPORT") // ANNUAL_REPORT | AUDIT | COMPLIANCE | NOTE | OTHER
+  period      String   @default("")              // e.g. "2025–26"
+  description String   @default("")
+  fileUrl     String
+  sort        Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CaseStory {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  subtitle  String   @default("")
+  programme String   @default("")
+  summary   String   @default("")
+  body      String   @default("")
+  quote     String   @default("")
+  quoteBy   String   @default("")
+  coverUrl  String   @default("")
+  fileUrl   String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Person {
+  id        String   @id @default(cuid())
+  group     String   @default("GOVERNING") // FOUNDER | LEADERSHIP | GOVERNING | GENERAL
+  name      String
+  education String   @default("")
+  role      String   @default("")
+  photoUrl  String   @default("")
+  heading   String   @default("") // e.g. "Message from the CEO"
+  quote     String   @default("")
+  message   String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Programme {
+  id        String   @id @default(cuid())
+  title     String
+  theme     String   @default("Education")
+  years     String   @default("")
+  phase     String   @default("current") // current | legacy
+  imageUrl  String   @default("")
+  location  String   @default("")
+  partner   String   @default("")
+  body      String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Highlight {
+  id        String   @id @default(cuid())
+  area      String   @default("Education") // homepage tab
+  title     String
+  tag       String   @default("")
+  imageUrl  String   @default("")
+  body      String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Milestone {
+  id          String   @id @default(cuid())
+  year        String
+  title       String
+  body        String   @default("")
+  supportedBy String   @default("")
+  sort        Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Award {
+  id        String   @id @default(cuid())
+  year      String
+  title     String
+  by        String   @default("")
+  imageUrl  String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Stat {
+  id        String   @id @default(cuid())
+  value     Int
+  suffix    String   @default("")
+  label     String
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HeroSlide {
+  id        String   @id @default(cuid())
+  imageUrl  String
+  alt       String   @default("")
+  caption   String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// Partner logos shown in the scrolling strip on the homepage.
+model Partner {
+  id        String   @id @default(cuid())
+  name      String
+  logoUrl   String   @default("")
+  website   String   @default("")
+  sort      Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

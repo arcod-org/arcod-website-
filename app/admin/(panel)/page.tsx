@@ -17,7 +17,7 @@ export default async function Overview() {
   return (
     <div className="flex flex-col gap-6">
       <PageHead title="Overview" sub="Everything on the website at a glance.">
-        <div className="flex gap-2"><Link href="/admin/media" className="btn-line min-h-11">Upload media</Link><Link href="/admin/events/new" className="btn-dark min-h-11">New event</Link></div>
+        <div className="flex flex-wrap gap-2"><Link href="/admin/content" className="btn-line min-h-11">Edit website content</Link><Link href="/admin/media" className="btn-line min-h-11">Upload media</Link><Link href="/admin/events/new" className="btn-dark min-h-11">New event</Link></div>
       </PageHead>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
         {kpis.map(([l, v]) => <Panel key={l} className="p-6"><div className="text-[13px] text-muted">{l}</div><div className="mt-2 font-display text-[38px] font-extrabold text-forest">{v}</div></Panel>)}

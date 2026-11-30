@@ -7,8 +7,9 @@ import EventCard from "@/components/site/EventCard";
 import Marquee from "@/components/site/Marquee";
 import Reveal from "@/components/site/Reveal";
 import { ArrowIcon, ShieldIcon } from "@/components/site/icons";
-import { awards, credentials } from "@/lib/content";
 import { getFeaturedMedia, getUpcomingEvents } from "@/lib/data";
+import { getAwards, getCaseStories, getHeroSlides, getHighlights, getPartners, getSettings, getStats, lines } from "@/lib/site-data";
+import { paragraphs } from "@/lib/format";
 
 // Re-generate this page at most every 5 minutes (and instantly when an admin saves).
 export const revalidate = 300;
@@ -39,17 +40,20 @@ function Frame({ src, alt, cap, className = "" }: { src: string; alt: string; ca
 }
 
 export default async function HomePage() {
-  const [events, featured] = await Promise.all([getUpcomingEvents(3), getFeaturedMedia(5)]);
+  const [events, featured, s, slides, stats, highlights, awards, stories, partners] = await Promise.all([
+    getUpcomingEvents(3), getFeaturedMedia(5), getSettings(), getHeroSlides(), getStats(), getHighlights(), getAwards(), getCaseStories(), getPartners(),
+  ]);
   const teaser = featured.length >= 5 ? featured.map((m) => ({ src: m.url, title: m.title })) : defaultTeaser;
+  const story = stories[0];
 
   return (
     <>
-      <HeroSlider />
+      <HeroSlider slides={slides} text={{ badge: s.heroBadge, title1: s.heroTitle1, title2: s.heroTitle2, intro: s.heroIntro }} />
 
       {/* Credentials */}
       <section className="border-b border-line bg-white">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-9 gap-y-4 py-5">
-          {credentials.map((c) => (
+          {lines(s.credentials).map((c) => (
             <span key={c} className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-forest"><ShieldIcon className="text-leaf" />{c}</span>
           ))}
         </div>
@@ -75,9 +79,8 @@ export default async function HomePage() {
       <section className="wrap flex flex-wrap items-center gap-16 py-28">
         <Reveal className="min-w-0 flex-[1_1_440px]">
           <div className="eyebrow">Who we are</div>
-          <h2 className="h-section mt-4 text-forest">A grassroots organisation that began in one small office in Rayakottai.</h2>
-          <p className="mt-6 text-lg leading-[1.7] text-body">ARCOD was founded in 1988 to work for the social, economic, political and health empowerment of the rural poor — Dalits, Adivasis, small farmers, women and children.</p>
-          <p className="mt-4 text-lg leading-[1.7] text-body">Our mission is to build collective leadership and improve living standards through sustainable development in education, health, environment and livelihoods — working hand in hand with government, CSR partners and the communities themselves.</p>
+          <h2 className="h-section mt-4 text-forest">{s.whoTitle}</h2>
+          {paragraphs(s.whoText).map((p, i) => <p key={i} className={`${i === 0 ? "mt-6" : "mt-4"} text-lg leading-[1.7] text-body`}>{p}</p>)}
           <Link href="/about" className="btn-dark mt-8">Our story <ArrowIcon /></Link>
         </Reveal>
         <Reveal delay={0.15} className="grid min-w-0 flex-[1_1_480px] grid-cols-2 grid-rows-[220px_220px] gap-4">
@@ -98,27 +101,32 @@ export default async function HomePage() {
             </div>
             <p className="max-w-[380px] text-base leading-relaxed text-sage">Cumulative reach across ARCOD’s programmes, 1988–2026.</p>
           </Reveal>
-          <ImpactStats />
+          <ImpactStats stats={stats} />
         </div>
       </section>
 
       {/* Programmes */}
-      <section className="wrap py-28"><ProgrammeTabs /></section>
+      <section className="wrap py-28"><ProgrammeTabs items={highlights} /></section>
 
       {/* Story */}
-      <section className="wrap pb-28">
-        <Reveal className="flex flex-wrap overflow-hidden rounded-[32px] bg-sand">
-          <div className="zoom relative min-h-[480px] flex-[1_1_440px] overflow-hidden">
-            <Image src="/images/ag-panchakavya.jpg" alt="Farmers preparing Panchakavya natural fertiliser" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
-          </div>
-          <div className="flex flex-[1_1_420px] flex-col justify-center gap-5 p-[clamp(32px,5vw,72px)]">
-            <div className="eyebrow">Story of change · Sustainable Agriculture</div>
-            <h3 className="text-[clamp(28px,3vw,40px)] font-extrabold leading-[1.1] text-forest">Ashoka of Koppakarai: from trainee to village entrepreneur.</h3>
-            <p className="text-[17px] leading-[1.7] text-body">A mother of two and a community cadre in her Farmers Interest Group, Ashoka attended every training in her panchayat — even when her family doubted her. With ARCOD’s support she began producing Panchakavya, a natural fertiliser, and later Ragi Murukku, a millet snack. Today she sells to farmers in neighbouring panchayats and inspires other women to follow.</p>
-            <a href="/reports/case-story-sustainable-agriculture.pdf" className="btn-dark self-start">Read the full story</a>
-          </div>
-        </Reveal>
-      </section>
+      {story && (
+        <section className="wrap pb-28">
+          <Reveal className="flex flex-wrap overflow-hidden rounded-[32px] bg-sand">
+            <div className="zoom relative min-h-[480px] flex-[1_1_440px] overflow-hidden bg-forest">
+              {story.coverUrl && <Image src={story.coverUrl} alt={story.title} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />}
+            </div>
+            <div className="flex flex-[1_1_420px] flex-col justify-center gap-5 p-[clamp(32px,5vw,72px)]">
+              <div className="eyebrow">Story of change{story.programme ? ` · ${story.programme}` : ""}</div>
+              <h3 className="text-[clamp(28px,3vw,40px)] font-extrabold leading-[1.1] text-forest">{story.title}</h3>
+              <p className="text-[17px] leading-[1.7] text-body">{story.summary}</p>
+              <div className="flex flex-wrap gap-3">
+                <Link href={`/stories/${story.slug}`} className="btn-dark">Read the full story</Link>
+                <Link href="/stories" className="btn-line">All stories</Link>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       {/* Campus */}
       <section className="overflow-hidden bg-night py-28 text-white">
@@ -145,7 +153,7 @@ export default async function HomePage() {
         </Reveal>
         <div className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-[18px]">
           {awards.map((a, i) => (
-            <Reveal key={a.year} delay={i * 0.06} className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-gold">
+            <Reveal key={a.id} delay={i * 0.06} className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-gold">
               <span className="font-display text-4xl font-extrabold leading-none text-gold">{a.year}</span>
               <span className="font-display text-lg font-bold leading-tight text-forest">{a.title}</span>
               <span className="text-sm leading-normal text-muted">{a.by}</span>
@@ -171,7 +179,7 @@ export default async function HomePage() {
       {/* Partners */}
       <section className="border-b border-line py-20">
         <div className="wrap text-center"><div className="eyebrow">Our partners over the years</div></div>
-        <div className="mt-9"><Marquee /></div>
+        <div className="mt-9"><Marquee partners={partners} /></div>
       </section>
 
       {/* Donate */}
@@ -179,8 +187,8 @@ export default async function HomePage() {
         <Reveal className="relative flex flex-wrap items-center justify-between gap-10 overflow-hidden rounded-[32px] bg-forest p-[clamp(36px,6vw,80px)] text-white">
           <Image src="/images/lamp-girls.jpg" alt="" fill sizes="100vw" className="object-cover opacity-[.16]" aria-hidden />
           <div className="relative flex-[1_1_460px]">
-            <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.05]">Every rupee reaches a village.</h2>
-            <p className="mt-[18px] max-w-[540px] text-[17px] leading-relaxed text-sage">Your gift funds girls’ education, farmer training and care for children affected by HIV. ARCOD holds valid 12A and 80G registrations, so Indian donors can claim tax benefits.</p>
+            <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.05]">{s.donateTitle}</h2>
+            <p className="mt-[18px] max-w-[540px] text-[17px] leading-relaxed text-sage">{s.donateText}</p>
           </div>
           <div className="relative flex flex-wrap gap-3">
             <Link href="/contact#donate" className="btn-gold">Donate now</Link>

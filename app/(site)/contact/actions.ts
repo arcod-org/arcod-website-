@@ -1,6 +1,8 @@
 "use server";
 import { z } from "zod";
 import { db, hasDatabase } from "@/lib/db";
+import { sendContactEmail } from "@/lib/mail";
+import { getSettings } from "@/lib/site-data";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100),
@@ -16,8 +18,20 @@ export async function sendMessage(_: ContactState, form: FormData): Promise<Cont
   const parsed = schema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
   if (parsed.data.website) return { ok: true }; // bot — pretend success
-  if (!hasDatabase()) return { error: "Messages can’t be received right now. Please call or email us." };
   const { name, contact, interest, message } = parsed.data;
-  await db().contactMessage.create({ data: { name, contact, interest, message } });
+
+  // 1) Save it (so nothing is lost even if email fails). 2) Email ARCOD.
+  let saved = false;
+  if (hasDatabase()) {
+    try { await db().contactMessage.create({ data: { name, contact, interest, message } }); saved = true; }
+    catch (e) { console.error("[contact save]", e); }
+  }
+  let emailed = false;
+  try {
+    const to = (await getSettings()).notifyEmail || "arcod1988@gmail.com";
+    emailed = await sendContactEmail(to, { name, contact, interest, message });
+  } catch (e) { console.error("[contact email]", e); }
+
+  if (!saved && !emailed) return { error: "Sorry, your message couldn’t be sent right now. Please call or email us." };
   return { ok: true };
 }

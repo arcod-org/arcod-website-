@@ -27,7 +27,7 @@ export default function SiteHeader() {
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {nav.map((n) => {
-            const active = path.startsWith(n.href);
+            const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (
               <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
                 className={`group relative py-2.5 text-[15px] font-medium transition ${active ? "text-gold" : "text-[#E9F1EC] hover:text-white"}`}>

@@ -21,7 +21,7 @@ env:
 
   # ── Public Firebase web config (safe to be public; protected by Auth + Storage rules) ──
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: "REPLACE_ME"
+    value: "AIzaSyCouywOSNzqQekTTLFB1oYqlLxZwDzR5eM"
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
     value: "arcod-website.firebaseapp.com"
@@ -33,7 +33,7 @@ env:
     value: "arcod-website.firebasestorage.app"
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-    value: "REPLACE_ME"
+    value: "1:679927242093:web:b0b66c2f7df947d6714e64"
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_SITE_URL
     value: "https://arcod.in"

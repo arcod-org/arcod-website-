@@ -94,6 +94,8 @@ To sign in to `/admin` locally, firebase-admin needs a service-account key:
       npm run set-admin -- admin@arcod.in
       ```
    3. To remove access later: `npm run set-admin -- admin@arcod.in --revoke`.
+   4. When you're done, delete `service-account.json` from your computer and delete that key in
+      Google Cloud console → IAM → Service accounts → firebase-adminsdk → **Keys**. You can make a new key any time you need it again.
 
 ---
 
@@ -141,19 +143,38 @@ Send the alerts to ARCOD’s office email and the developer’s email.
 
 ## Using the admin panel (for ARCOD staff)
 
-Go to **arcod.in/admin** and sign in.
+Go to **arcod.in/admin** and sign in. The first time an admin opens the panel, the website’s
+starting content is copied into the database automatically, so everything below can be edited.
+Changes appear on the live website within about 5 minutes.
 
+- **Website content** — every section of the site:
+  - **Case stories** (Stories page + About page; each story gets its own page, with an optional PDF)
+  - **Reports & documents** (annual reports, audited statements, compliance certificates, notes — PDF upload)
+  - **Leadership & board** (founder, leadership messages, Governing Body, General Body — photo, name, education, role)
+  - **Programmes**, **Homepage programme tabs**, **Milestones**, **Awards**, **Impact numbers**, **Homepage slideshow**
+  - In every list: **Add**, **Edit**, **↑ ↓** to change the order, **Hide/Show**, **Delete** (also deletes the uploaded file).
+  - Long text: a blank line starts a new paragraph, a line starting with `## ` is a heading, a line starting with `- ` is a bullet.
+- **Site text & contact** — address, phone numbers, emails, the email that receives contact-form messages,
+  Google Maps links, Razorpay link, social media links, homepage and About page text, registrations list, partners list.
+- **Partner logos** — the two scrolling rows of logos on the homepage (Website content → Partner logos).
 - **Media library**
   - Choose Photo(s), Video file or YouTube link. You can pick many photos at once.
   - Large photos are shrunk automatically before upload.
-  - Add an album and a caption.
   - Leave **Publish on** blank to publish now, or pick a date and time to schedule it.
-  - Use **Feature** to put a photo on the homepage strip, **Hide** to take it off the site and **Delete** to remove it, including the file.
+  - **Feature** puts a photo on the homepage strip, **Hide** takes it off the site, **Delete** removes it with the file.
 - **Events**
-  - Click **New event** and fill in the title, date, time, venue, short summary, full description, cover photo and an optional registration link.
-  - Published events dated today or later appear on the homepage automatically, and each event gets its own shareable page.
+  - **New event**: title, date, time, venue, summary, full description, cover photo, optional registration link.
+  - Published events dated today or later appear on the homepage automatically; each event gets its own page.
 - **Messages**
-  - Messages from the website contact form arrive here. Mark them handled once you’ve replied.
+  - Contact-form messages are saved here **and** emailed to the address set in *Site text & contact*.
+
+## Contact-form email (Gmail SMTP)
+
+1. Sign in to **arcod1988@gmail.com** → Google Account → **Security** → turn on **2-Step Verification**.
+2. Same page → **App passwords** → name it `ARCOD website` → copy the 16-letter password.
+3. Save it as a secret (never in code):  `firebase apphosting:secrets:set SMTP_PASS`  → paste → allow access for the backend.
+4. `apphosting.yaml` already lists `SMTP_USER` and `SMTP_PASS`. Redeploy.
+Without these, messages are still saved in **Admin → Messages**.
 
 ---
 
@@ -161,9 +182,10 @@ Go to **arcod.in/admin** and sign in.
 
 Each of these is marked `[confirm]` in the code:
 
-- **Impact figures** (`lib/content.ts`): the Impact Snapshot gives both 12,500+ and 10,000+ farmers.
+- **Impact figures** (Admin → Website content → Impact numbers): the Impact Snapshot gives both 12,500+ and 10,000+ farmers.
 - **Sujay** is listed as a Governing Body member, but he isn’t in the annual report’s board list.
 - **"Annual Report 2025"** is assumed to be the 2024–25 report.
 - **Partner names** shown as `[confirm partner]`.
 - **Donation amounts** and the impact text next to them (`components/site/DonateBox.tsx`).
+- **Student stories (Kamaraj, Hashini)** include family and health details of students — get written consent from the student/parent before publishing, or hide them in the admin.
 - **Privacy, Terms and Refund pages**: ARCOD’s auditor or adviser should review them. Razorpay requires these pages.

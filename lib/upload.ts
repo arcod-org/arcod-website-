@@ -20,7 +20,7 @@ async function compressImage(file: File, max = 2000): Promise<Blob> {
   }
 }
 
-export async function uploadToStorage(file: File, folder: "media" | "events", onProgress?: (pct: number) => void) {
+export async function uploadToStorage(file: File, folder: "media" | "events" | "content" | "documents", onProgress?: (pct: number) => void) {
   const body = await compressImage(file);
   const isJpeg = body !== file;
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/\.[a-z0-9]+$/, "");

@@ -2,15 +2,17 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { programmes } from "@/lib/content";
 import { ChevronD } from "./icons";
 
 const tones = ["#3F7A5A", "#2E5E6E", "#8C4B32", "#C9822A"];
 
-export default function ProgrammesExplorer({ initialPhase = "current" }: { initialPhase?: "current" | "legacy" }) {
+type Programme = { id: string; title: string; theme: string; years: string; phase: string; imageUrl: string; location: string; partner: string; body: string };
+
+export default function ProgrammesExplorer({ programmes, initialPhase = "current" }: { programmes: Programme[]; initialPhase?: "current" | "legacy" }) {
   const [phase, setPhase] = useState(initialPhase);
   const [theme, setTheme] = useState("All");
   const [open, setOpen] = useState<Record<string, boolean>>({});
+
 
   const inPhase = programmes.filter((p) => p.phase === phase);
   const themes = useMemo(() => ["All", ...Array.from(new Set(inPhase.map((p) => p.theme)))], [inPhase]);
@@ -58,13 +60,13 @@ export default function ProgrammesExplorer({ initialPhase = "current" }: { initi
       <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-7">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => {
-            const isOpen = !!open[p.title];
+            const isOpen = !!open[p.id];
             return (
-              <motion.article layout key={p.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, delay: Math.min(i, 6) * 0.04 }}
+              <motion.article layout key={p.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, delay: Math.min(i, 6) * 0.04 }}
                 className="card zoom flex flex-col">
                 <div className="relative h-[230px] overflow-hidden">
-                  {p.image ? (
-                    <Image src={p.image} alt={p.title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
+                  {p.imageUrl ? (
+                    <Image src={p.imageUrl} alt={p.title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
                   ) : (
                     <div className="flex h-full items-end p-6" style={{ background: tones[i % tones.length] }}>
                       <span className="font-display text-[52px] font-extrabold leading-none text-white/90">{p.years}</span>
@@ -80,12 +82,12 @@ export default function ProgrammesExplorer({ initialPhase = "current" }: { initi
                     {isOpen && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                         <div className="rounded-[14px] bg-[#F4F0E4] p-4 text-sm leading-relaxed text-body">
-                          <strong className="text-forest">Where:</strong> {p.where}<br /><strong className="text-forest">Supported by:</strong> {p.partner}
+                          <strong className="text-forest">Where:</strong> {p.location || "—"}<br /><strong className="text-forest">Supported by:</strong> {p.partner}
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                  <button onClick={() => setOpen((o) => ({ ...o, [p.title]: !isOpen }))} aria-expanded={isOpen}
+                  <button onClick={() => setOpen((o) => ({ ...o, [p.id]: !isOpen }))} aria-expanded={isOpen}
                     className="mt-auto flex min-h-11 items-center gap-1.5 text-sm font-semibold text-forest">
                     {isOpen ? "Show less" : "Details"} <span className={`transition ${isOpen ? "rotate-180" : ""}`}><ChevronD /></span>
                   </button>

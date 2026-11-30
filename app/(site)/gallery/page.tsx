@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import GalleryGrid, { type GalleryItem } from "@/components/site/GalleryGrid";
 import { curatedGallery } from "@/lib/content";
 import { getPublicMedia } from "@/lib/data";
+import { getCaseStories, isContentSeeded } from "@/lib/site-data";
+import Link from "next/link";
 import { youtubeId } from "@/lib/utils";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Gallery", description: "Photos and videos from ARCOD’s work across Krishnagiri and Dharmapuri." };
 
 export default async function GalleryPage() {
-  const media = await getPublicMedia();
+  const [media, stories, seeded] = await Promise.all([getPublicMedia(), getCaseStories(), isContentSeeded()]);
   const uploaded: GalleryItem[] = media.map((m) => {
     if (m.type === "YOUTUBE") {
       const id = youtubeId(m.url);
@@ -19,7 +21,8 @@ export default async function GalleryPage() {
     return { key: m.id, kind: "photo", title: m.title, album: m.album, caption: m.caption, src: m.url };
   });
   const curated: GalleryItem[] = curatedGallery.map((c) => ({ key: c.src, kind: "photo", src: c.src, title: c.title, album: c.album, caption: "caption" in c ? c.caption : undefined, span: "span" in c ? c.span : undefined }));
-  const items = [...uploaded, ...curated];
+  // The starting photos are copied into the media library on first admin login; until then show them directly.
+  const items = seeded ? uploaded : curated;
 
   return (
     <div className="bg-night text-[#E9F1EC]">
@@ -33,15 +36,18 @@ export default async function GalleryPage() {
         <div className="wrap py-24">
           <div className="eyebrow">Stories of change</div>
           <h2 className="h-section mt-4 text-forest">Lives we have walked alongside</h2>
-          <article className="mt-11 flex flex-wrap overflow-hidden rounded-[22px] border border-line bg-white">
-            <div className="relative min-h-[320px] flex-[1_1_320px]"><Image src="/images/ag-panchakavya.jpg" alt="Preparing Panchakavya" fill sizes="50vw" className="object-cover" /></div>
-            <div className="flex flex-[1_1_360px] flex-col gap-3 p-8">
-              <span className="eyebrow">Sustainable Agriculture</span>
-              <h3 className="text-[26px] font-bold leading-tight text-forest">Ashoka of Koppakarai builds a village business</h3>
-              <p className="text-[15px] leading-[1.65] text-body">She joined every training in her panchayat, even when her family had doubts. Today she makes Panchakavya and Ragi Murukku and sells them to farmers in neighbouring villages — and her husband now works alongside her.</p>
-              <a href="/reports/case-story-sustainable-agriculture.pdf" className="btn-dark mt-2 self-start">Read the case story (PDF)</a>
-            </div>
-          </article>
+          <div className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
+            {stories.slice(0, 3).map((st) => (
+              <Link key={st.id} href={`/stories/${st.slug}`} className="card zoom flex flex-col">
+                <div className="relative h-52 overflow-hidden bg-forest">{st.coverUrl && <Image src={st.coverUrl} alt={st.title} fill sizes="400px" className="object-cover" />}</div>
+                <div className="flex flex-col gap-2 p-6">
+                  <span className="eyebrow">{st.programme}</span>
+                  <h3 className="text-xl font-bold leading-tight text-forest">{st.title}</h3>
+                  <p className="text-[15px] leading-[1.6] text-body">{st.summary}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </div>

@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { org } from "@/lib/content";
 
 // [confirm] amounts and impact lines with ARCOD before launch.
 const amounts: [number, string][] = [
@@ -13,7 +12,7 @@ const amounts: [number, string][] = [
 ];
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
-export default function DonateBox() {
+export default function DonateBox({ razorpayUrl }: { razorpayUrl: string }) {
   const [amt, setAmt] = useState(2500);
   const [monthly, setMonthly] = useState(false);
   const impact = amounts.find(([a]) => a === amt)?.[1];
@@ -41,7 +40,7 @@ export default function DonateBox() {
               className={`min-h-14 rounded-[14px] border-[1.5px] font-display text-lg font-bold transition ${amt === a ? "border-forest bg-forest text-white" : "border-[#CBD8D0] bg-white text-forest hover:border-forest"}`}>{inr(a)}</button>
           ))}
         </div>
-        <a href={org.razorpay} target="_blank" rel="noopener" className="btn-gold">Donate {inr(amt)}{monthly ? "/month" : ""} securely</a>
+        <a href={razorpayUrl} target="_blank" rel="noopener" className="btn-gold">Donate {inr(amt)}{monthly ? "/month" : ""} securely</a>
         <span className="text-center text-[13px] text-[#7C8B84]">You’ll choose the final amount on Razorpay · UPI, cards and net banking</span>
       </div>
     </div>

@@ -1,7 +1,6 @@
 "use client";
 import { animate, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { impactStats } from "@/lib/content";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -15,11 +14,11 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return <span ref={ref}>{n.toLocaleString("en-IN")}{suffix}</span>;
 }
 
-export default function ImpactStats() {
+export default function ImpactStats({ stats }: { stats: { id: string; value: number; suffix: string; label: string }[] }) {
   return (
     <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-px overflow-hidden rounded-3xl bg-white/15">
-      {impactStats.map((s) => (
-        <div key={s.label} className="flex flex-col gap-2.5 bg-forest/92 px-8 py-9">
+      {stats.map((s) => (
+        <div key={s.id} className="flex flex-col gap-2.5 bg-forest/92 px-8 py-9">
           <span className="font-display text-[clamp(44px,5vw,64px)] font-extrabold leading-none text-gold"><Counter value={s.value} suffix={s.suffix} /></span>
           <span className="text-base leading-normal text-[#E2ECE6]">{s.label}</span>
         </div>
