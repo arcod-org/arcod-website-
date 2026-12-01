@@ -12,7 +12,7 @@ const amounts: [number, string][] = [
 ];
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
-export default function DonateBox({ razorpayUrl }: { razorpayUrl: string }) {
+export default function DonateBox({ razorpayUrl, note, email }: { razorpayUrl: string; note: string; email: string }) {
   const [amt, setAmt] = useState(2500);
   const impact = amounts.find(([a]) => a === amt)?.[1];
   return (
@@ -36,6 +36,13 @@ export default function DonateBox({ razorpayUrl }: { razorpayUrl: string }) {
         </div>
         <a href={razorpayUrl} target="_blank" rel="noopener" className="btn-gold">Donate {inr(amt)} securely</a>
         <span className="text-center text-[13px] text-[#7C8B84]">You’ll choose the final amount on Razorpay · UPI, cards and net banking</span>
+        {note && (
+          <p className="rounded-[14px] bg-[#FCEFD8] px-4 py-3 text-[13.5px] leading-relaxed text-[#6B4A12]">
+            {note.split("{email}").map((part, i) => (
+              <span key={i}>{i > 0 && <a href={`mailto:${email}`} className="font-semibold underline underline-offset-2">{email}</a>}{part}</span>
+            ))}
+          </p>
+        )}
       </div>
     </div>
   );

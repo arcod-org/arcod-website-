@@ -11,6 +11,7 @@ export const settingDefaults: Record<string, string> = {
   mapLink: "https://maps.app.goo.gl/LsSbNmA1NQD8u9FXA?g_st=aw",
   mapEmbed: "https://www.google.com/maps?q=ARCOD+Rayakottai+Krishnagiri+Tamil+Nadu&output=embed",
   razorpayUrl: "https://pages.razorpay.com/donatetoarcod",
+  foreignDonorNote: "Online donations are for Indian donors (Indian cards, UPI and bank accounts). Living outside India? By law, foreign contributions must go to our FCRA bank account — please email {email} for the details.",
   legalUpdated: "December 2026",
   privacyText: `Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), respects your privacy. This policy explains what information we collect through arcod.in and how we use it.
 
@@ -44,7 +45,7 @@ This website is run by Association for Rural Community Development (ARCOD), a so
 Photos, text and reports on this site belong to ARCOD unless stated otherwise. Please ask us before reusing them. Photos of community members are published with their consent.
 
 ## Donations
-Donations are voluntary contributions to ARCOD and are used only for its charitable objectives. Online donations are processed securely by Razorpay. ARCOD is registered under Section 80G of the Income Tax Act, 1961 (No. AAAAA1356J25CH02), so eligible Indian donors can claim a tax deduction. Foreign contributions are accepted only as permitted under the Foreign Contribution (Regulation) Act, 2010 (FCRA Reg. No. 75870024).
+Donations are voluntary contributions to ARCOD and are used only for its charitable objectives. Online donations are processed securely by Razorpay and are accepted only from Indian donors, because they are paid into ARCOD’s domestic bank account. ARCOD is registered under Section 80G of the Income Tax Act, 1961 (No. AAAAA1356J25CH02), so eligible Indian donors can claim a tax deduction. Donors outside India can give only through ARCOD’s designated FCRA bank account, as required by the Foreign Contribution (Regulation) Act, 2010 (FCRA Reg. No. 75870024) — email {email} for the bank details.
 
 ## Links to other websites
 This site may link to other websites. ARCOD is not responsible for their content.
@@ -362,3 +363,6 @@ export const defaultPartners = [
   { name: "Fragomen", logoUrl: "/images/partners/fragomen.jpg", website: "" },
   { name: "Partner (name to confirm)", logoUrl: "/images/partners/partner-33.jpg", website: "" },
 ];
+
+/** Terms text before update 5 — used to update it only if ARCOD hasn’t edited it. */
+export const termsTextV1 = "By using arcod.in you agree to these terms.\n\n## About us\nThis website is run by Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), with its office at 4/637, Krishnagiri Road, Rayakottai – 635 116, Krishnagiri District, Tamil Nadu.\n\n## Content\nPhotos, text and reports on this site belong to ARCOD unless stated otherwise. Please ask us before reusing them. Photos of community members are published with their consent.\n\n## Donations\nDonations are voluntary contributions to ARCOD and are used only for its charitable objectives. Online donations are processed securely by Razorpay. ARCOD is registered under Section 80G of the Income Tax Act, 1961 (No. AAAAA1356J25CH02), so eligible Indian donors can claim a tax deduction. Foreign contributions are accepted only as permitted under the Foreign Contribution (Regulation) Act, 2010 (FCRA Reg. No. 75870024).\n\n## Links to other websites\nThis site may link to other websites. ARCOD is not responsible for their content.\n\n## Governing law\nThese terms are governed by the laws of India. Any dispute is subject to the exclusive jurisdiction of the courts at Krishnagiri, Tamil Nadu.\n\n## Changes\nWe may update these terms from time to time. The latest version will always be on this page.\n\n## Contact\nFor any questions about these terms, email {email}.";

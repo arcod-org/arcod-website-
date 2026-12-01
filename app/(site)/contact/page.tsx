@@ -24,7 +24,7 @@ export default async function ContactPage() {
     <>
       <section id="donate" className="relative scroll-mt-20 overflow-hidden bg-forest text-white">
         <Image src="/images/lamp-trip.jpg" alt="" fill sizes="100vw" className="object-cover opacity-[.18]" aria-hidden />
-        <div className="wrap relative py-24"><DonateBox razorpayUrl={s.razorpayUrl} /></div>
+        <div className="wrap relative py-24"><DonateBox razorpayUrl={s.razorpayUrl} note={s.foreignDonorNote} email={emails[0] ?? "arcod1988@gmail.com"} /></div>
       </section>
 
       <section className="wrap py-24">

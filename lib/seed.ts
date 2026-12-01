@@ -3,12 +3,13 @@ import { db } from "./db";
 import { curatedGallery } from "./content";
 import {
   settingDefaults, defaultHeroSlides, defaultStats, defaultHighlights, defaultProgrammes, defaultPeople,
-  defaultMilestones, defaultAwards, defaultDocuments, defaultCaseStories, defaultPartners,
+  defaultMilestones, defaultAwards, defaultDocuments, defaultCaseStories, defaultPartners, termsTextV1,
 } from "./defaults";
 
 export const SEED_FLAG = "__seeded_v1";
 export const PATCH_V2_FLAG = "__patch_v2_partners";
 export const PATCH_V3_FLAG = "__patch_v3_registration_pdf";
+export const PATCH_V5_FLAG = "__patch_v5_terms_domestic";
 
 const sorted = <T extends object>(rows: T[]) => rows.map((r, i) => ({ ...r, sort: (i + 1) * 10 }));
 const featuredOnHome = new Set(["/images/lamp-trip.jpg", "/images/lamp-kabaddi1.jpg", "/images/lamp-dance.jpg", "/images/ev-walkathon.jpg", "/images/ag-tomato.jpg"]);
@@ -64,6 +65,21 @@ export async function ensureSeeded() {
 export async function applyPatches() {
   await applyPatchV2();
   await applyPatchV3();
+  await applyPatchV5();
+}
+
+/** Update 5 (1 Dec 2026): Terms now say online donations are for Indian donors — only if ARCOD hasn't edited the Terms. */
+async function applyPatchV5() {
+  const prisma = db();
+  if (await prisma.setting.findUnique({ where: { key: PATCH_V5_FLAG } })) return;
+  await prisma.$transaction(async (tx) => {
+    if (await tx.setting.findUnique({ where: { key: PATCH_V5_FLAG } })) return;
+    const saved = await tx.setting.findUnique({ where: { key: "termsText" } });
+    if (saved && saved.value.trim() === termsTextV1.trim()) {
+      await tx.setting.update({ where: { key: "termsText" }, data: { value: settingDefaults.termsText } });
+    }
+    await tx.setting.create({ data: { key: PATCH_V5_FLAG, value: new Date().toISOString() } });
+  }, { timeout: 30_000 });
 }
 
 /** Update 3 (1 Dec 2026): adds the registration-details PDF under Compliance, once. */

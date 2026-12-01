@@ -197,6 +197,7 @@ export const settingSections: { title: string; description: string; fields: Sett
       { key: "mapLink", label: "Google Maps link (Get directions button)", type: "text" },
       { key: "mapEmbed", label: "Google Maps embed link", type: "text", hint: "Google Maps → Share → Embed a map → copy only the https://www.google.com/maps/embed?… part" },
       { key: "razorpayUrl", label: "Razorpay donation page link", type: "text" },
+      { key: "foreignDonorNote", label: "Note under the Donate button (foreign donors)", type: "textarea", hint: "Write {email} to insert ARCOD’s main email as a link" },
     ],
   },
   {
