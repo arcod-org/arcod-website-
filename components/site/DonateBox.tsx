@@ -14,7 +14,6 @@ const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export default function DonateBox({ razorpayUrl }: { razorpayUrl: string }) {
   const [amt, setAmt] = useState(2500);
-  const [monthly, setMonthly] = useState(false);
   const impact = amounts.find(([a]) => a === amt)?.[1];
   return (
     <div className="flex flex-wrap items-center gap-14">
@@ -28,19 +27,14 @@ export default function DonateBox({ razorpayUrl }: { razorpayUrl: string }) {
         </div>
       </div>
       <div className="flex flex-[1_1_440px] flex-col gap-[22px] rounded-[28px] bg-paper p-[clamp(24px,4vw,40px)] text-ink">
-        <div role="tablist" aria-label="Frequency" className="flex gap-1 rounded-full bg-sand p-1">
-          {[false, true].map((m) => (
-            <button key={String(m)} role="tab" aria-selected={monthly === m} onClick={() => setMonthly(m)}
-              className={`min-h-11 flex-1 rounded-full text-sm font-semibold transition ${monthly === m ? "bg-white text-forest shadow" : "text-muted"}`}>{m ? "Monthly" : "One-time"}</button>
-          ))}
-        </div>
+        <span className="text-sm font-semibold text-forest">Choose an amount</span>
         <div className="grid grid-cols-3 gap-2.5">
           {amounts.map(([a]) => (
             <button key={a} onClick={() => setAmt(a)} aria-pressed={amt === a}
               className={`min-h-14 rounded-[14px] border-[1.5px] font-display text-lg font-bold transition ${amt === a ? "border-forest bg-forest text-white" : "border-[#CBD8D0] bg-white text-forest hover:border-forest"}`}>{inr(a)}</button>
           ))}
         </div>
-        <a href={razorpayUrl} target="_blank" rel="noopener" className="btn-gold">Donate {inr(amt)}{monthly ? "/month" : ""} securely</a>
+        <a href={razorpayUrl} target="_blank" rel="noopener" className="btn-gold">Donate {inr(amt)} securely</a>
         <span className="text-center text-[13px] text-[#7C8B84]">You’ll choose the final amount on Razorpay · UPI, cards and net banking</span>
       </div>
     </div>

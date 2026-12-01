@@ -30,7 +30,7 @@ export default function SettingsForm({ initial }: { initial: Record<string, stri
               {f.type === "text" ? (
                 <input className={adminInput} value={v[f.key] ?? ""} onChange={(e) => setV((o) => ({ ...o, [f.key]: e.target.value }))} />
               ) : (
-                <textarea className={`${adminInput} py-2.5 leading-relaxed`} rows={f.type === "lines" ? 6 : 4} value={v[f.key] ?? ""} onChange={(e) => setV((o) => ({ ...o, [f.key]: e.target.value }))} />
+                <textarea className={`${adminInput} py-2.5 leading-relaxed`} rows={f.type === "long" ? 18 : f.type === "lines" ? 6 : 4} value={v[f.key] ?? ""} onChange={(e) => setV((o) => ({ ...o, [f.key]: e.target.value }))} />
               )}
             </Field>
           ))}

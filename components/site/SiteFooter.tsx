@@ -51,7 +51,6 @@ export default async function SiteFooter() {
           <Link href="/privacy" className="hover:text-gold">Privacy</Link>
           <Link href="/terms" className="hover:text-gold">Terms</Link>
           <Link href="/refund-policy" className="hover:text-gold">Refund policy</Link>
-          <Link href="/admin" className="hover:text-gold">Admin</Link>
         </span>
       </div>
     </footer>

@@ -184,7 +184,7 @@ export const collections: Collection[] = [
 export const getCollection = (key: string) => collections.find((c) => c.key === key);
 
 // ─────────────── Site settings (key/value) ───────────────
-export type SettingField = { key: string; label: string; type: "text" | "textarea" | "lines"; hint?: string };
+export type SettingField = { key: string; label: string; type: "text" | "textarea" | "lines" | "long"; hint?: string };
 export const settingSections: { title: string; description: string; fields: SettingField[] }[] = [
   {
     title: "Contact details",
@@ -231,6 +231,16 @@ export const settingSections: { title: string; description: string; fields: Sett
       { key: "mission", label: "Our mission", type: "textarea" },
       { key: "approach", label: "Our approach", type: "lines", hint: "One per line as  Area | Result  (e.g. Agriculture | income and food security)" },
       { key: "fundsNote", label: "Reports section note", type: "textarea" },
+    ],
+  },
+  {
+    title: "Legal pages",
+    description: "Privacy policy, Terms of use and Refund policy (linked in the footer; Razorpay requires them). A blank line starts a new paragraph, a line starting with ## is a heading, a line starting with - is a bullet. Write {email} to insert ARCOD’s main email address.",
+    fields: [
+      { key: "legalUpdated", label: "“Last updated” date", type: "text", hint: "e.g. December 2026 — change it whenever you edit these pages" },
+      { key: "privacyText", label: "Privacy policy", type: "long" },
+      { key: "termsText", label: "Terms of use", type: "long" },
+      { key: "refundText", label: "Donation refund & cancellation policy", type: "long" },
     ],
   },
   {

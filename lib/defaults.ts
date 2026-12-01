@@ -11,6 +11,62 @@ export const settingDefaults: Record<string, string> = {
   mapLink: "https://maps.app.goo.gl/LsSbNmA1NQD8u9FXA?g_st=aw",
   mapEmbed: "https://www.google.com/maps?q=ARCOD+Rayakottai+Krishnagiri+Tamil+Nadu&output=embed",
   razorpayUrl: "https://pages.razorpay.com/donatetoarcod",
+  legalUpdated: "December 2026",
+  privacyText: `ARCOD (Association for Rural Community Development) respects your privacy. This policy explains what information we collect through arcod.in and how we use it.
+
+## What we collect
+- Contact form: your name, email or phone number, and your message.
+- Donations: payments are handled by Razorpay on its own secure page. We receive your name, contact details, the amount and — if you ask for an 80G receipt — your PAN and address. We never see or store your card, UPI or bank details.
+- We do not use advertising or tracking cookies on this website.
+
+## How we use it
+- To reply to your message.
+- To issue donation receipts and 80G certificates.
+- To meet our legal, audit, Income Tax and FCRA reporting requirements.
+- To send you updates about our work, only if you ask for them.
+
+We never sell, rent or trade your information.
+
+## Who we share it with
+Only with service providers who help us run this website and accept donations (Razorpay for payments; Google for website hosting and email), our auditors, and government authorities when the law requires it.
+
+## How long we keep it
+Messages are kept for as long as needed to respond to you. Donation records are kept for the period required by Indian tax and FCRA law.
+
+## Your choices
+To see, correct or delete your information, or to stop receiving updates, email {email}. We will respond within 30 days.`,
+  termsText: `By using arcod.in you agree to these terms.
+
+## About this website
+This website gives information about the work of ARCOD (Association for Rural Community Development), a registered non-profit organisation based in Rayakottai, Krishnagiri District, Tamil Nadu.
+
+## Content
+Photos, text and reports on this site belong to ARCOD unless stated otherwise. Please ask us before reusing them. Photos of community members are published with their consent.
+
+## Donations
+Donations are voluntary contributions to ARCOD and are used only for its charitable objectives. Online donations are processed securely by Razorpay. Foreign contributions are accepted only as permitted under the Foreign Contribution (Regulation) Act (FCRA).
+
+## Links to other websites
+This site may link to other websites. ARCOD is not responsible for their content.
+
+## Changes
+We may update these terms from time to time. The latest version will always be on this page.
+
+## Contact
+For any questions about these terms, email {email}.`,
+  refundText: `Thank you for supporting ARCOD. Donations are generally non-refundable, because they are put to work for our programmes quickly.
+
+## Mistakes happen
+If you donated an incorrect amount or were charged twice, email {email} within 7 days of the payment with your name, the amount and the Razorpay payment ID. Verified errors are refunded to the original payment method within 10–15 working days.
+
+## Cancellation
+Online donations are one-time payments. There is nothing to cancel after a successful payment; for errors, see above.
+
+## 80G receipts
+If a donation is refunded, any 80G receipt issued for it is cancelled.
+
+## Products and delivery
+ARCOD does not sell products or ship goods through this website, so no shipping or delivery applies.`,
   facebook: "",
   instagram: "",
   youtube: "",
