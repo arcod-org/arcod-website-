@@ -12,7 +12,7 @@ export const settingDefaults: Record<string, string> = {
   mapEmbed: "https://www.google.com/maps?q=ARCOD+Rayakottai+Krishnagiri+Tamil+Nadu&output=embed",
   razorpayUrl: "https://pages.razorpay.com/donatetoarcod",
   legalUpdated: "December 2026",
-  privacyText: `ARCOD (Association for Rural Community Development) respects your privacy. This policy explains what information we collect through arcod.in and how we use it.
+  privacyText: `Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), respects your privacy. This policy explains what information we collect through arcod.in and how we use it.
 
 ## What we collect
 - Contact form: your name, email or phone number, and your message.
@@ -37,17 +37,20 @@ Messages are kept for as long as needed to respond to you. Donation records are 
 To see, correct or delete your information, or to stop receiving updates, email {email}. We will respond within 30 days.`,
   termsText: `By using arcod.in you agree to these terms.
 
-## About this website
-This website gives information about the work of ARCOD (Association for Rural Community Development), a registered non-profit organisation based in Rayakottai, Krishnagiri District, Tamil Nadu.
+## About us
+This website is run by Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), with its office at 4/637, Krishnagiri Road, Rayakottai – 635 116, Krishnagiri District, Tamil Nadu.
 
 ## Content
 Photos, text and reports on this site belong to ARCOD unless stated otherwise. Please ask us before reusing them. Photos of community members are published with their consent.
 
 ## Donations
-Donations are voluntary contributions to ARCOD and are used only for its charitable objectives. Online donations are processed securely by Razorpay. Foreign contributions are accepted only as permitted under the Foreign Contribution (Regulation) Act (FCRA).
+Donations are voluntary contributions to ARCOD and are used only for its charitable objectives. Online donations are processed securely by Razorpay. ARCOD is registered under Section 80G of the Income Tax Act, 1961 (No. AAAAA1356J25CH02), so eligible Indian donors can claim a tax deduction. Foreign contributions are accepted only as permitted under the Foreign Contribution (Regulation) Act, 2010 (FCRA Reg. No. 75870024).
 
 ## Links to other websites
 This site may link to other websites. ARCOD is not responsible for their content.
+
+## Governing law
+These terms are governed by the laws of India. Any dispute is subject to the exclusive jurisdiction of the courts at Krishnagiri, Tamil Nadu.
 
 ## Changes
 We may update these terms from time to time. The latest version will always be on this page.
@@ -64,6 +67,9 @@ Online donations are one-time payments. There is nothing to cancel after a succe
 
 ## 80G receipts
 If a donation is refunded, any 80G receipt issued for it is cancelled.
+
+## Disputes
+Any dispute about a donation is subject to the jurisdiction of the courts at Krishnagiri, Tamil Nadu.
 
 ## Products and delivery
 ARCOD does not sell products or ship goods through this website, so no shipping or delivery applies.`,
@@ -83,6 +89,8 @@ ARCOD does not sell products or ship goods through this website, so no shipping 
   mission: "To build collective leadership and improve living standards through sustainable development in education, health, environment and livelihoods.",
   approach: "Agriculture | income and food security\nWomen | leadership and economic power\nChildren | education, safety and health\nEnvironment | climate resilience\nInstitutions | long-term community ownership",
   fundsNote: "We publish our annual reports and audited statements so every supporter can see how their contribution is used. Total funds and assets as of 31 March 2026: ₹622.62 lakhs.",
+  registrations: "Society registration (Tamil Nadu Societies Registration Act, 1975) | 3/1988\nPAN | AAAAA1356J\n12A | AAAAA1356J25CH01\n80G | AAAAA1356J25CH02\nFCRA | 75870024\nCSR-1 | CSR00000569\nNGO Darpan | TN/2009/0003037",
+  auditor: "Ezhil & Raj, Chartered Accountants, Chennai (FRN 000821S)",
   credentials: "FCRA registered\n12A & 80G\nUNCCD Accreditation\nNGO Darpan\nGuideStar India\nCSR registered",
 };
 
@@ -211,6 +219,7 @@ export const defaultDocuments = [
   { title: "Annual Report", category: "ANNUAL_REPORT", period: "2024–25", description: "", fileUrl: "/reports/annual-report-2024-25.pdf" }, // [confirm] file was named "Annual Report 2025"
   { title: "Audited Statements", category: "AUDIT", period: "2026", description: "", fileUrl: "/reports/audit-statements-2026.pdf" },
   { title: "Audited Statements", category: "AUDIT", period: "2025", description: "", fileUrl: "/reports/audit-statements-2025.pdf" },
+  { title: "Registration details", category: "COMPLIANCE", period: "", description: "Society registration, PAN, 12A, 80G, FCRA, CSR-1 and NGO Darpan numbers", fileUrl: "/reports/registration-details.pdf" },
 ];
 
 export const defaultCaseStories = [

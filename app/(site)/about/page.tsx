@@ -38,6 +38,7 @@ export default async function AboutPage() {
   const compliance = docs.filter((d) => d.category === "COMPLIANCE");
   const reports = docs.filter((d) => d.category !== "COMPLIANCE");
   const creds = lines(s.credentials);
+  const regs = pairs(s.registrations);
 
   return (
     <>
@@ -136,9 +137,25 @@ export default async function AboutPage() {
           <div className="flex-[1_1_340px]">
             <div className="eyebrow">Compliance</div>
             <h2 className="h-section mt-4 text-forest">Registrations &amp; accreditations</h2>
-            <p className="mt-[18px] text-[17px] leading-[1.7] text-body">ARCOD is a registered non-profit that meets all statutory requirements for receiving Indian and foreign contributions.</p>
+            <p className="mt-[18px] text-[17px] leading-[1.7] text-body">Association for Rural Community Development is a registered society that meets all statutory requirements for receiving Indian and foreign contributions.</p>
           </div>
           <div className="flex flex-[1_1_520px] flex-col gap-5">
+            {regs.length > 0 && (
+              <div className="overflow-hidden rounded-2xl border border-line bg-white">
+                <table className="w-full text-left text-[15px]">
+                  <caption className="sr-only">Registration numbers</caption>
+                  <tbody className="divide-y divide-line">
+                    {regs.map(([name, num]) => (
+                      <tr key={name}>
+                        <th scope="row" className="px-5 py-3.5 font-medium text-body">{name}</th>
+                        <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-forest">{num}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {s.auditor && <p className="text-[15px] text-body"><span className="font-semibold text-forest">Statutory auditor:</span> {s.auditor}</p>}
             <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
               {creds.map((c) => (
                 <div key={c} className="flex items-center gap-3.5 rounded-2xl border border-line bg-white px-5 py-4">

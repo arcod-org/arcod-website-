@@ -247,7 +247,9 @@ export const settingSections: { title: string; description: string; fields: Sett
     title: "Lists",
     description: "",
     fields: [
-      { key: "credentials", label: "Registrations & accreditations", type: "lines", hint: "One per line (shown on the homepage strip and About page)" },
+      { key: "credentials", label: "Registrations & accreditations (short badges)", type: "lines", hint: "One per line (shown on the homepage strip, footer and About page)" },
+      { key: "registrations", label: "Registration numbers (About → Compliance)", type: "lines", hint: "One per line as  Name | Number  (e.g. FCRA | 75870024)" },
+      { key: "auditor", label: "Statutory auditor (About → Compliance)", type: "text" },
     ],
   },
 ];

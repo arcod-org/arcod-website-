@@ -8,6 +8,7 @@ import {
 
 export const SEED_FLAG = "__seeded_v1";
 export const PATCH_V2_FLAG = "__patch_v2_partners";
+export const PATCH_V3_FLAG = "__patch_v3_registration_pdf";
 
 const sorted = <T extends object>(rows: T[]) => rows.map((r, i) => ({ ...r, sort: (i + 1) * 10 }));
 const featuredOnHome = new Set(["/images/lamp-trip.jpg", "/images/lamp-kabaddi1.jpg", "/images/lamp-dance.jpg", "/images/ev-walkathon.jpg", "/images/ag-tomato.jpg"]);
@@ -61,6 +62,26 @@ export async function ensureSeeded() {
  * hasn't already changed those values themselves.
  */
 export async function applyPatches() {
+  await applyPatchV2();
+  await applyPatchV3();
+}
+
+/** Update 3 (1 Dec 2026): adds the registration-details PDF under Compliance, once. */
+async function applyPatchV3() {
+  const prisma = db();
+  if (await prisma.setting.findUnique({ where: { key: PATCH_V3_FLAG } })) return;
+  await prisma.$transaction(async (tx) => {
+    if (await tx.setting.findUnique({ where: { key: PATCH_V3_FLAG } })) return;
+    const doc = defaultDocuments.find((d) => d.fileUrl === "/reports/registration-details.pdf")!;
+    if (!(await tx.document.findFirst({ where: { fileUrl: doc.fileUrl } }))) {
+      const last = await tx.document.findFirst({ orderBy: { sort: "desc" }, select: { sort: true } });
+      await tx.document.create({ data: { ...doc, sort: (last?.sort ?? 0) + 10 } });
+    }
+    await tx.setting.create({ data: { key: PATCH_V3_FLAG, value: new Date().toISOString() } });
+  }, { timeout: 30_000 });
+}
+
+async function applyPatchV2() {
   const prisma = db();
   if (await prisma.setting.findUnique({ where: { key: PATCH_V2_FLAG } })) return;
   await prisma.$transaction(async (tx) => {
