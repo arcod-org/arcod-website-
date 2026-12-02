@@ -2,6 +2,34 @@
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { clientStorage } from "./firebase-client";
 
+/**
+ * Upload limits — keep Firebase Storage inside the free tier.
+ * The same limits are enforced on Google's side in storage.rules.
+ */
+export const UPLOAD_LIMITS = { photoMB: 20, videoMB: 50, pdfMB: 25 } as const;
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const VIDEO_TYPES = ["video/mp4", "video/webm"];
+
+/** Returns a friendly error message if the file can't be uploaded, otherwise null. */
+export function checkUpload(file: File): string | null {
+  const mb = file.size / (1024 * 1024);
+  if (file.type.startsWith("image/")) {
+    if (!PHOTO_TYPES.includes(file.type)) return `“${file.name}” is not a JPG, PNG or WebP photo. (iPhone HEIC photos: set Camera → Formats → “Most Compatible”, or share the photo through WhatsApp first.)`;
+    if (mb > UPLOAD_LIMITS.photoMB) return `“${file.name}” is ${mb.toFixed(0)} MB. Photos must be under ${UPLOAD_LIMITS.photoMB} MB.`;
+    return null;
+  }
+  if (file.type.startsWith("video/")) {
+    if (!VIDEO_TYPES.includes(file.type)) return `“${file.name}” must be an MP4 video.`;
+    if (mb > UPLOAD_LIMITS.videoMB) return `“${file.name}” is ${mb.toFixed(0)} MB. Video files must be under ${UPLOAD_LIMITS.videoMB} MB (about 1 minute). For longer videos, upload to YouTube and add the YouTube link instead — it’s free and plays better.`;
+    return null;
+  }
+  if (file.type === "application/pdf") {
+    if (mb > UPLOAD_LIMITS.pdfMB) return `“${file.name}” is ${mb.toFixed(0)} MB. PDFs must be under ${UPLOAD_LIMITS.pdfMB} MB — use “Reduce file size” when saving, or an online PDF compressor.`;
+    return null;
+  }
+  return `“${file.name}” is not a supported file type.`;
+}
+
 /** Shrinks large photos in the browser before upload (max 2000px, JPEG ~82%). */
 async function compressImage(file: File, max = 2000): Promise<Blob> {
   if (!file.type.startsWith("image/") || file.type === "image/gif" || file.type === "image/svg+xml") return file;
@@ -21,6 +49,8 @@ async function compressImage(file: File, max = 2000): Promise<Blob> {
 }
 
 export async function uploadToStorage(file: File, folder: "media" | "events" | "content" | "documents", onProgress?: (pct: number) => void) {
+  const problem = checkUpload(file);
+  if (problem) throw new Error(problem);
   const body = await compressImage(file);
   const isJpeg = body !== file;
   const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/\.[a-z0-9]+$/, "");

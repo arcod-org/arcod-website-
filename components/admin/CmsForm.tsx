@@ -2,7 +2,7 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { getCollection, type Field as FieldDef } from "@/lib/cms";
-import { uploadToStorage } from "@/lib/upload";
+import { checkUpload, uploadToStorage } from "@/lib/upload";
 import { saveCmsItem } from "@/app/admin/cms-actions";
 import { Field, Panel, adminInput } from "./ui";
 
@@ -18,7 +18,8 @@ function UploadField({ f, value, onChange }: { f: FieldDef; value: string; onCha
     setErr("");
     if (isImage && !file.type.startsWith("image/")) return setErr("Please choose a photo (JPG, PNG or WebP).");
     if (!isImage && file.type !== "application/pdf") return setErr("Please choose a PDF file.");
-    if (file.size > 140 * 1024 * 1024) return setErr("This file is too large (max 140 MB).");
+    const problem = checkUpload(file);
+    if (problem) return setErr(problem);
     try {
       setPct(0);
       const { url } = await uploadToStorage(file, isImage ? "content" : "documents", setPct);
@@ -39,7 +40,7 @@ function UploadField({ f, value, onChange }: { f: FieldDef; value: string; onCha
       )}
       {value && !isImage && <a href={value} target="_blank" rel="noopener" className="self-start text-sm font-semibold text-forest underline">Open current file ↗</a>}
       <div className="flex flex-wrap items-center gap-2">
-        <input ref={input} type="file" accept={isImage ? "image/*" : "application/pdf"} className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+        <input ref={input} type="file" accept={isImage ? "image/jpeg,image/png,image/webp" : "application/pdf"} className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
         <button type="button" onClick={() => input.current?.click()} disabled={pct !== null} className="btn-line min-h-11 px-4 text-sm disabled:opacity-50">
           {pct !== null ? `Uploading… ${pct}%` : value ? `Replace ${isImage ? "photo" : "file"}` : `Upload ${isImage ? "photo" : "PDF"}`}
         </button>

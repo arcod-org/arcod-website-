@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import type { Media } from "@prisma/client";
 import { createMedia, updateMedia, type MediaInput } from "@/app/admin/actions";
-import { uploadToStorage } from "@/lib/upload";
+import { UPLOAD_LIMITS, checkUpload, uploadToStorage } from "@/lib/upload";
 import { albums } from "@/lib/content";
 import { dateToIstParts } from "@/lib/utils";
 import { Field, adminInput } from "./ui";
@@ -48,6 +48,8 @@ export default function MediaForm({ media }: { media?: Media }) {
         } else {
           if (!files.length) throw new Error("Choose a file to upload.");
           const list = editing ? files.slice(0, 1) : files;
+          // Check every file first, so nothing is half-uploaded.
+          for (const f of list) { const problem = checkUpload(f); if (problem) throw new Error(problem); }
           for (let i = 0; i < list.length; i++) {
             const f = list[i];
             const { url, path } = await uploadToStorage(f, "media", (p) => setProgress(list.length > 1 ? `Uploading ${i + 1} of ${list.length} — ${p}%` : `Uploading — ${p}%`));
@@ -80,8 +82,8 @@ export default function MediaForm({ media }: { media?: Media }) {
       {type === "YOUTUBE" ? (
         <Field label="YouTube link" className="col-span-full md:col-span-2"><input className={adminInput} value={youtube} onChange={(e) => setYoutube(e.target.value)} placeholder="https://www.youtube.com/watch?v=…" /></Field>
       ) : (
-        <Field label={editing ? "Replace file" : "File"} hint={type === "PHOTO" && !editing ? "(you can pick many photos at once)" : type === "VIDEO" ? "(MP4, under 150 MB)" : ""} className="col-span-full md:col-span-2">
-          <input ref={fileRef} type="file" accept={type === "PHOTO" ? "image/*" : "video/mp4,video/webm"} multiple={type === "PHOTO" && !editing}
+        <Field label={editing ? "Replace file" : "File"} hint={type === "PHOTO" && !editing ? "(you can pick many photos at once)" : type === "VIDEO" ? `(MP4, under ${UPLOAD_LIMITS.videoMB} MB ≈ 1 minute — use a YouTube link for longer videos)` : type === "PHOTO" ? `(JPG/PNG, under ${UPLOAD_LIMITS.photoMB} MB each — shrunk automatically)` : ""} className="col-span-full md:col-span-2">
+          <input ref={fileRef} type="file" accept={type === "PHOTO" ? "image/jpeg,image/png,image/webp" : "video/mp4,video/webm"} multiple={type === "PHOTO" && !editing}
             onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
             className="rounded-[10px] border-2 border-dashed border-[#CBD8D0] bg-paper p-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-white" />
         </Field>

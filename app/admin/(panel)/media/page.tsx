@@ -40,7 +40,7 @@ export default async function MediaPage({ searchParams }: { searchParams: Promis
             return (
               <Panel key={m.id} className="flex flex-col overflow-hidden">
                 <div className="relative h-[150px] bg-forest">
-                  {m.type === "VIDEO" ? <video src={m.url} muted className="h-full w-full object-cover" /> : <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                  {m.type === "VIDEO" ? <video src={m.url} muted preload="metadata" className="h-full w-full object-cover" /> : <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover" />}
                   <span className="absolute left-2.5 top-2.5 rounded-full bg-night/75 px-2 py-1.5 text-[11px] font-semibold text-white">{m.type === "PHOTO" ? "Photo" : m.type === "VIDEO" ? "Video" : "YouTube"}</span>
                   {m.featured && <span className="absolute right-2.5 top-2.5 rounded-full bg-gold px-2 py-1.5 text-[11px] font-semibold text-night">Featured</span>}
                 </div>

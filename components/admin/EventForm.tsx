@@ -75,7 +75,7 @@ export default function EventForm({ event, library }: { event?: Event; library: 
         </div>
         <div className="flex min-w-[240px] flex-1 flex-col gap-3">
           <Field label="Cover photo — upload a new one">
-            <input type="file" accept="image/*" onChange={onCover} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-white" />
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onCover} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-white" />
           </Field>
           <Field label="…or pick from the media library">
             <select className={adminInput} value={library.some((l) => l.url === f.coverUrl) ? f.coverUrl : ""} onChange={set("coverUrl")}>
