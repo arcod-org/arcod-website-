@@ -7,11 +7,9 @@ service firebase.storage {
       return request.auth != null && request.auth.token.admin == true;
     }
     function allowedFile() {
-      let size = request.resource.size;
-      let type = request.resource.contentType;
-      return (type.matches('image/(jpeg|png|webp)') && size < 20 * 1024 * 1024)
-          || (type.matches('video/(mp4|webm)') && size < 50 * 1024 * 1024)
-          || (type == 'application/pdf' && size < 25 * 1024 * 1024);
+      return (request.resource.contentType.matches('image/(jpeg|png|webp)') && request.resource.size < 20 * 1024 * 1024)
+          || (request.resource.contentType.matches('video/(mp4|webm)') && request.resource.size < 50 * 1024 * 1024)
+          || (request.resource.contentType == 'application/pdf' && request.resource.size < 25 * 1024 * 1024);
     }
     match /media/{allPaths=**} {
       allow read: if true;

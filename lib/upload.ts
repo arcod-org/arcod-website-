@@ -1,6 +1,6 @@
 "use client";
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
-import { clientStorage } from "./firebase-client";
+import { clientAuth, clientStorage } from "./firebase-client";
 
 /**
  * Upload limits — keep Firebase Storage inside the free tier.
@@ -48,20 +48,46 @@ async function compressImage(file: File, max = 2000): Promise<Blob> {
   }
 }
 
+/**
+ * Uploads go straight from the browser to Firebase Storage, so the browser must be signed in to
+ * Firebase as an admin (not just have the website's login cookie). This makes sure it is, and
+ * picks up the "admin" tag if it was added after the last sign-in.
+ */
+async function ensureAdminUser() {
+  const auth = clientAuth();
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user) throw new Error("Your login has expired for uploads. Please click “Sign out”, then sign in again and retry.");
+  let token = await user.getIdTokenResult();
+  if (token.claims.admin !== true) token = await user.getIdTokenResult(true);
+  if (token.claims.admin !== true) throw new Error("This account is not marked as an ARCOD admin, so it can’t upload. Ask the developer to run set-admin for this email, then sign out and sign in again.");
+}
+
+function friendlyStorageError(e: unknown): Error {
+  const code = (e as { code?: string })?.code ?? "";
+  if (code === "storage/unauthorized") return new Error("Firebase refused the upload. Please sign out and sign in again. If it still fails, the Storage rules need to be deployed (developer: run “firebase deploy --only storage”).");
+  if (code === "storage/canceled") return new Error("Upload cancelled.");
+  if (code === "storage/retry-limit-exceeded" || code === "storage/unknown") return new Error("The upload was interrupted. Check your internet connection and try again.");
+  if (code === "storage/quota-exceeded") return new Error("Storage limit reached. Please contact the developer.");
+  return e instanceof Error ? e : new Error("Upload failed. Please try again.");
+}
+
 export async function uploadToStorage(file: File, folder: "media" | "events" | "content" | "documents", onProgress?: (pct: number) => void) {
   const problem = checkUpload(file);
   if (problem) throw new Error(problem);
   const body = await compressImage(file);
   const isJpeg = body !== file;
-  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/\.[a-z0-9]+$/, "");
-  const ext = isJpeg ? "jpg" : (file.name.split(".").pop() || "bin").toLowerCase();
+  await ensureAdminUser();
+  // "IMG-2025.jpg.jpeg" → "img-2025" (drop every extension, keep a short readable name)
+  const safeName = file.name.toLowerCase().replace(/(\.(jpe?g|png|webp|heic|mp4|webm|pdf))+$/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "file";
+  const ext = isJpeg ? "jpg" : ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "video/mp4": "mp4", "video/webm": "webm", "application/pdf": "pdf" } as Record<string, string>)[file.type] ?? "bin";
   const path = `media/${folder}/${new Date().getFullYear()}/${crypto.randomUUID().slice(0, 8)}-${safeName}.${ext}`;
   const task = uploadBytesResumable(ref(clientStorage(), path), body, {
     contentType: isJpeg ? "image/jpeg" : file.type,
     cacheControl: "public, max-age=31536000, immutable",
   });
   await new Promise<void>((resolve, reject) =>
-    task.on("state_changed", (s) => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)), reject, () => resolve()),
+    task.on("state_changed", (s) => onProgress?.(Math.round((s.bytesTransferred / s.totalBytes) * 100)), (e) => reject(friendlyStorageError(e)), () => resolve()),
   );
   return { url: await getDownloadURL(task.snapshot.ref), path };
 }
