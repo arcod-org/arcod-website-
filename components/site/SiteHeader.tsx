@@ -16,8 +16,8 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 bg-night/92 backdrop-blur-md">
       <div className="wrap flex h-20 items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3" aria-label="ARCOD home">
-          <span className="flex size-[52px] flex-none items-center justify-center rounded-[14px] bg-white">
-            <Image src="/images/logo-tree.jpg" alt="" width={46} height={46} className="object-contain" priority />
+          <span className="flex h-[56px] w-[66px] flex-none items-center justify-center rounded-[14px] bg-white p-1">
+            <Image src="/images/logo.jpg" alt="" width={600} height={498} className="h-full w-full object-contain" priority />
           </span>
           <span className="flex flex-col gap-1">
             <span className="font-display text-[22px] font-extrabold leading-none text-white">ARCOD</span>
