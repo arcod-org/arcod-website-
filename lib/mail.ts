@@ -34,13 +34,13 @@ export async function sendContactEmail(to: string, m: { name: string; contact: s
     to,
     replyTo: isEmail ? m.contact : undefined,
     subject: `New website message from ${m.name}${m.interest ? ` (${m.interest})` : ""}`,
-    text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMessage:\n${m.message}\n\n— Sent from the contact form on arcod.in`,
+    text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMessage:\n${m.message}\n\n— Sent from the contact form on arcod.net`,
     html: `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1b2b25">
       <h2 style="color:#12372E;margin:0 0 12px">New message from the website</h2>
       <table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#6B7B74">${k}</td><td><strong>${esc(v)}</strong></td></tr>`).join("")}</table>
       <p style="margin:16px 0 6px;color:#6B7B74">Message</p>
       <div style="white-space:pre-wrap;background:#F6F1E6;border-radius:10px;padding:14px">${esc(m.message)}</div>
-      <p style="margin-top:18px;font-size:13px;color:#8FA79B">Sent from the contact form on arcod.in${isEmail ? " · Reply to this email to answer them directly." : ""}</p>
+      <p style="margin-top:18px;font-size:13px;color:#8FA79B">Sent from the contact form on arcod.net${isEmail ? " · Reply to this email to answer them directly." : ""}</p>
     </div>`,
   });
   return true;

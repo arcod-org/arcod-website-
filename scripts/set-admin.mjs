@@ -1,8 +1,8 @@
 // Grant (or revoke) ARCOD admin access to a Firebase Auth user.
 // Usage (needs a service-account key locally — never commit it):
 //   $env:GOOGLE_APPLICATION_CREDENTIALS=".\service-account.json"   (PowerShell)
-//   npm run set-admin -- staff@arcod.in            → grant
-//   npm run set-admin -- staff@arcod.in --revoke   → revoke
+//   npm run set-admin -- arcod1988@gmail.com            → grant
+//   npm run set-admin -- arcod1988@gmail.com --revoke   → revoke
 import { initializeApp, applicationDefault } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 

@@ -10,6 +10,7 @@ export const SEED_FLAG = "__seeded_v1";
 export const PATCH_V2_FLAG = "__patch_v2_partners";
 export const PATCH_V3_FLAG = "__patch_v3_registration_pdf";
 export const PATCH_V5_FLAG = "__patch_v5_terms_domestic";
+export const PATCH_V6_FLAG = "__patch_v6_domain_arcod_net";
 
 const sorted = <T extends object>(rows: T[]) => rows.map((r, i) => ({ ...r, sort: (i + 1) * 10 }));
 const featuredOnHome = new Set(["/images/lamp-trip.jpg", "/images/lamp-kabaddi1.jpg", "/images/lamp-dance.jpg", "/images/ev-walkathon.jpg", "/images/ag-tomato.jpg"]);
@@ -66,6 +67,23 @@ export async function applyPatches() {
   await applyPatchV2();
   await applyPatchV3();
   await applyPatchV5();
+  await applyPatchV6();
+}
+
+/** Update 6 (3 Dec 2026): the website's address is arcod.net, not arcod.in — fix it in the saved legal pages. */
+async function applyPatchV6() {
+  const prisma = db();
+  if (await prisma.setting.findUnique({ where: { key: PATCH_V6_FLAG } })) return;
+  await prisma.$transaction(async (tx) => {
+    if (await tx.setting.findUnique({ where: { key: PATCH_V6_FLAG } })) return;
+    for (const key of ["privacyText", "termsText", "refundText"]) {
+      const row = await tx.setting.findUnique({ where: { key } });
+      if (row && /\barcod\.in\b/.test(row.value)) {
+        await tx.setting.update({ where: { key }, data: { value: row.value.replace(/\barcod\.in\b/g, "arcod.net") } });
+      }
+    }
+    await tx.setting.create({ data: { key: PATCH_V6_FLAG, value: new Date().toISOString() } });
+  }, { timeout: 30_000 });
 }
 
 /** Update 5 (1 Dec 2026): Terms now say online donations are for Indian donors — only if ARCOD hasn't edited the Terms. */

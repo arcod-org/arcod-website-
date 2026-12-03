@@ -5,7 +5,7 @@ import { getCaseStories } from "@/lib/site-data";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arcod.in";
+  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arcod.net";
   const pages = ["", "/about", "/programmes", "/stories", "/events", "/gallery", "/contact", "/privacy", "/terms", "/refund-policy"].map((p) => ({ url: base + p, lastModified: new Date() }));
   let events: MetadataRoute.Sitemap = [];
   if (hasDatabase()) {

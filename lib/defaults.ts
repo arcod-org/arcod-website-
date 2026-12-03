@@ -13,7 +13,7 @@ export const settingDefaults: Record<string, string> = {
   razorpayUrl: "https://pages.razorpay.com/donatetoarcod",
   foreignDonorNote: "Online donations are for Indian donors (Indian cards, UPI and bank accounts). Living outside India? By law, foreign contributions must go to our FCRA bank account — please email {email} for the details.",
   legalUpdated: "December 2026",
-  privacyText: `Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), respects your privacy. This policy explains what information we collect through arcod.in and how we use it.
+  privacyText: `Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), respects your privacy. This policy explains what information we collect through arcod.net and how we use it.
 
 ## What we collect
 - Contact form: your name, email or phone number, and your message.
@@ -36,7 +36,7 @@ Messages are kept for as long as needed to respond to you. Donation records are 
 
 ## Your choices
 To see, correct or delete your information, or to stop receiving updates, email {email}. We will respond within 30 days.`,
-  termsText: `By using arcod.in you agree to these terms.
+  termsText: `By using arcod.net you agree to these terms.
 
 ## About us
 This website is run by Association for Rural Community Development (ARCOD), a society registered under the Tamil Nadu Societies Registration Act, 1975 (Reg. No. 3/1988), with its office at 4/637, Krishnagiri Road, Rayakottai – 635 116, Krishnagiri District, Tamil Nadu.

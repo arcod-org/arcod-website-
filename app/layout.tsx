@@ -4,7 +4,7 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/bricolage-grotesque/index.css";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arcod.in";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arcod.net";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

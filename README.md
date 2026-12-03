@@ -1,6 +1,6 @@
-# ARCOD website — arcod.in
+# ARCOD website — arcod.net
 
-One website replacing arcod.in, arcod.org and arcod.net, with an admin panel for photos, videos and events.
+One website at arcod.net (replacing the old arcod.in and arcod.org sites), with an admin panel for photos, videos and events.
 
 **Stack:** Next.js 15 (App Router, TypeScript) · Tailwind CSS v4 · Motion (animations) · Prisma 6 + **Neon Postgres** · **Firebase** Auth, Storage and App Hosting.
 
@@ -87,13 +87,13 @@ To sign in to `/admin` locally, firebase-admin needs a service-account key:
    firebase deploy --only storage
    ```
 8. **Create the admin users:**
-   1. Go to Authentication → Users → **Add user** and enter, for example, `admin@arcod.in` with a strong password.
+   1. Go to Authentication → Users → **Add user** and enter, for example, `arcod1988@gmail.com` with a strong password.
    2. Make the account an admin. This uses the service-account key from step 1:
       ```powershell
       $env:GOOGLE_APPLICATION_CREDENTIALS=".\service-account.json"
-      npm run set-admin -- admin@arcod.in
+      npm run set-admin -- arcod1988@gmail.com
       ```
-   3. To remove access later: `npm run set-admin -- admin@arcod.in --revoke`.
+   3. To remove access later: `npm run set-admin -- arcod1988@gmail.com --revoke`.
    4. When you're done, delete `service-account.json` from your computer and delete that key in
       Google Cloud console → IAM → Service accounts → firebase-adminsdk → **Keys**. You can make a new key any time you need it again.
 
@@ -119,14 +119,14 @@ To sign in to `/admin` locally, firebase-admin needs a service-account key:
 
 ---
 
-## 5. Connect arcod.in
+## 5. Connect arcod.net
 
-1. Go to App Hosting → your backend → **Settings → Domains → Add custom domain**. Add `arcod.in`, then add `www.arcod.in` and set it to redirect to `arcod.in`.
+1. Go to App Hosting → your backend → **Settings → Domains → Add custom domain**. Add `arcod.net`, then add `www.arcod.net` and set it to redirect to `arcod.net`.
 2. At the domain registrar, delete the old **A, AAAA and CNAME records for `@` and `www`**, then add the records Firebase shows you. **Don’t touch any MX (email) records.**
 3. Wait for DNS to update (usually under an hour, up to 48 hours). Firebase issues the SSL certificate automatically.
-4. Set up **arcod.org** and **arcod.net** with domain forwarding (301 redirect) to `https://arcod.in`.
+4. arcod.in is no longer ARCOD’s. If arcod.org is still owned, add it in App Hosting → Domains with “Redirect to an existing website” → arcod.net.
 5. Old page addresses are redirected in `next.config.ts → redirects()`. Add any other old URLs you find there.
-6. Add the site to Google Search Console and submit `https://arcod.in/sitemap.xml`.
+6. Add the site to Google Search Console and submit `https://arcod.net/sitemap.xml`.
 
 ---
 
@@ -134,8 +134,8 @@ To sign in to `/admin` locally, firebase-admin needs a service-account key:
 
 Create these monitors at 5-minute intervals, using an account in ARCOD’s name:
 
-- **Keyword** monitor on `https://arcod.in`, checking that the page contains `ARCOD`.
-- **HTTP(S)** monitor on `https://arcod.in/api/health`. This endpoint doesn’t wake the database.
+- **Keyword** monitor on `https://arcod.net`, checking that the page contains `ARCOD`.
+- **HTTP(S)** monitor on `https://arcod.net/api/health`. This endpoint doesn’t wake the database.
 
 Send the alerts to ARCOD’s office email and the developer’s email.
 
@@ -143,7 +143,7 @@ Send the alerts to ARCOD’s office email and the developer’s email.
 
 ## Using the admin panel (for ARCOD staff)
 
-Go to **arcod.in/admin** and sign in. The first time an admin opens the panel, the website’s
+Go to **arcod.net/admin** and sign in. The first time an admin opens the panel, the website’s
 starting content is copied into the database automatically, so everything below can be edited.
 Changes appear on the live website within about 5 minutes.
 
