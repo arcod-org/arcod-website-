@@ -7,7 +7,7 @@ import { PinIcon } from "@/components/site/icons";
 import { getSettings, lines, pairs } from "@/lib/site-data";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Donate, volunteer & contact", description: "Support ARCOD with a tax-deductible donation (80G), volunteer, partner through CSR, or get in touch." };
+export const metadata: Metadata = { title: "Donate, Volunteer & Contact", description: "Donate online to ARCOD with an 80G tax benefit, volunteer, partner with us through CSR, or visit our office in Rayakottai, Krishnagiri, Tamil Nadu.", alternates: { canonical: "/contact" } };
 
 const ways = [
   ["Volunteer", "Teach, mentor, or lend your professional skills to our field teams."],

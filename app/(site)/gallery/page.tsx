@@ -8,7 +8,7 @@ import Link from "next/link";
 import { youtubeId } from "@/lib/utils";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Gallery", description: "Photos and videos from ARCOD’s work across Krishnagiri and Dharmapuri." };
+export const metadata: Metadata = { title: "Gallery — Photos & Videos", description: "Photos and videos from ARCOD’s work with students, farmers and women across Krishnagiri and Dharmapuri districts, Tamil Nadu.", alternates: { canonical: "/gallery" } };
 
 export default async function GalleryPage() {
   const [media, stories, seeded] = await Promise.all([getPublicMedia(), getCaseStories(), isContentSeeded()]);

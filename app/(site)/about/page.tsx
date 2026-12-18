@@ -10,7 +10,7 @@ import { getAwards, getCaseStories, getDocuments, getMilestones, getPeople, getS
 import { paragraphs } from "@/lib/format";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "About us", description: "38 years of community development in rural Tamil Nadu — our vision, leadership, board, milestones, compliance, reports and stories of change." };
+export const metadata: Metadata = { title: "About Us — Leadership, Board, Reports & Compliance", description: "ARCOD is a registered society (Reg. No. 3/1988) in Rayakottai, Krishnagiri, with 12A, 80G, FCRA and CSR-1 registrations. Meet our leadership and board, and download annual reports and audited statements.", alternates: { canonical: "/about" } };
 
 function DocList({ docs }: { docs: DocumentRow[] }) {
   return (

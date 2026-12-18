@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { RichText } from "@/lib/format";
 import { getCaseStories, getCaseStory } from "@/lib/site-data";
 import { ArrowIcon, DownloadIcon } from "@/components/site/icons";
+import { JsonLd, SITE_URL, abs } from "@/lib/seo";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -15,7 +16,12 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const st = await getCaseStory((await params).slug);
   if (!st) return { title: "Story not found" };
-  return { title: st.title, description: st.summary, openGraph: { title: st.title, description: st.summary, images: st.coverUrl ? [st.coverUrl] : undefined } };
+  return {
+    title: st.title,
+    description: st.summary,
+    alternates: { canonical: `/stories/${st.slug}` },
+    openGraph: { type: "article", title: st.title, description: st.summary, images: [st.coverUrl || "/images/og-arcod.jpg"] },
+  };
 }
 
 export default async function StoryPage({ params }: Props) {
@@ -25,6 +31,16 @@ export default async function StoryPage({ params }: Props) {
   const more = all.filter((x) => x.slug !== slug).slice(0, 2);
   return (
     <article>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: st.title,
+        description: st.summary,
+        image: [abs(st.coverUrl || "/images/og-arcod.jpg")],
+        url: abs(`/stories/${st.slug}`),
+        author: { "@type": "Organization", name: "ARCOD", url: SITE_URL },
+        publisher: { "@type": "NGO", name: "ARCOD", logo: { "@type": "ImageObject", url: abs("/images/logo.jpg") } },
+      }} />
       <section className="relative overflow-hidden bg-night text-white">
         {st.coverUrl && <Image src={st.coverUrl} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,35,29,.4),rgba(10,35,29,.95))]" />

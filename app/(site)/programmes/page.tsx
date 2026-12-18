@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProgrammesExplorer from "@/components/site/ProgrammesExplorer";
 import { getProgrammes } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Programmes", description: "ARCOD’s current programmes in education, agriculture, children, health and women’s empowerment — and 38 years of legacy work." };
+export const metadata: Metadata = { title: "Programmes — Education, Agriculture, Health & Women’s Empowerment", description: "ARCOD’s programmes in Krishnagiri and Dharmapuri: girls’ education (LAMP), sustainable agriculture, child protection, HIV care, health and women’s empowerment — plus 38 years of legacy work.", alternates: { canonical: "/programmes" } };
 
 export default async function ProgrammesPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const [{ view }, programmes] = await Promise.all([searchParams, getProgrammes()]);

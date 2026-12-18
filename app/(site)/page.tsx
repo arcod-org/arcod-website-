@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSlider from "@/components/site/HeroSlider";
 import ImpactStats from "@/components/site/ImpactStats";
@@ -13,6 +14,7 @@ import { paragraphs } from "@/lib/format";
 
 // Re-generate this page at most every 5 minutes (and instantly when an admin saves).
 export const revalidate = 300;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const campus = [
   { src: "/images/campus-aerial3.jpg", alt: "Aerial view of the ARCOD campus", cap: "Campus view", cls: "col-span-2 row-span-2" },

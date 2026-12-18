@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getEventBySlug } from "@/lib/data";
 import { dayNum, fmtDate, fmtTime, monthShort } from "@/lib/utils";
 import { CalIcon, ClockIcon, PinIcon } from "@/components/site/icons";
+import { JsonLd, SITE_URL, abs } from "@/lib/seo";
 
 export const revalidate = 300;
 // Pages are generated on first visit, then cached (refreshed every 5 min or when an admin saves).
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: e.title,
     description: e.summary || e.description.slice(0, 150),
-    openGraph: { title: e.title, description: e.summary, images: e.coverUrl ? [e.coverUrl] : ["/images/hero-campus.jpg"] },
+    alternates: { canonical: `/events/${e.slug}` },
+    openGraph: { title: e.title, description: e.summary, images: e.coverUrl ? [e.coverUrl] : ["/images/og-arcod.jpg"] },
   };
 }
 
@@ -29,6 +31,24 @@ export default async function EventPage({ params }: Props) {
   const upcoming = e.startsAt >= new Date();
   return (
     <article>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: e.title,
+        description: e.summary || e.description.slice(0, 300),
+        startDate: e.startsAt.toISOString(),
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        image: [abs(e.coverUrl || "/images/og-arcod.jpg")],
+        url: abs(`/events/${e.slug}`),
+        location: {
+          "@type": "Place",
+          name: e.venue || "ARCOD, Rayakottai",
+          address: { "@type": "PostalAddress", addressLocality: "Rayakottai", addressRegion: "Tamil Nadu", postalCode: "635116", addressCountry: "IN" },
+        },
+        organizer: { "@type": "NGO", name: "ARCOD", url: SITE_URL },
+        ...(e.registrationLink ? { offers: { "@type": "Offer", url: e.registrationLink, price: "0", priceCurrency: "INR", availability: "https://schema.org/InStock" } } : {}),
+      }} />
       <section className="relative h-[min(520px,60svh)] overflow-hidden bg-night">
         <Image src={e.coverUrl || "/images/hero-campus.jpg"} alt={e.title} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,35,29,.2),rgba(10,35,29,.85))]" />

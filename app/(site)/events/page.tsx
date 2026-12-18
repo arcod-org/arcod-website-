@@ -3,7 +3,7 @@ import EventCard from "@/components/site/EventCard";
 import { getPastEvents, getUpcomingEvents } from "@/lib/data";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Events", description: "Upcoming and past ARCOD events — trainings, camps, competitions and community programmes." };
+export const metadata: Metadata = { title: "Events — Trainings, Camps & Community Programmes", description: "Upcoming and past ARCOD events in Rayakottai, Krishnagiri — farmer trainings, health camps, school competitions and community programmes.", alternates: { canonical: "/events" } };
 
 export default async function EventsPage() {
   const [upcoming, past] = await Promise.all([getUpcomingEvents(30), getPastEvents(12)]);

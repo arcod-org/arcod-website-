@@ -6,7 +6,7 @@ import { ArrowIcon } from "@/components/site/icons";
 import { getCaseStories } from "@/lib/site-data";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Stories of change", description: "Real stories of students, farmers and women whose lives changed with ARCOD’s support." };
+export const metadata: Metadata = { title: "Stories of Change — Case Stories", description: "Real stories of students, farmers and women in Krishnagiri whose lives changed with ARCOD’s support.", alternates: { canonical: "/stories" } };
 
 export default async function StoriesPage() {
   const stories = await getCaseStories();
